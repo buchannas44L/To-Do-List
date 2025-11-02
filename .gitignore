@@ -1,0 +1,33 @@
+# Ignora CUALQUIER carpeta de compilación en cualquier subdirectorio
+**/build/
+**/build-*/
+
+# Ignora CUALQUIER carpeta de configuración de Qt Creator
+**/.qtcreator/
+
+# Archivos específicos del usuario de Qt Creator
+*.pro.user
+*.pro.user.*
+*.creator.user
+*.creator.user.*
+
+# Archivos compilados
+*.exe
+*.dll
+*.app
+*.o
+*.so
+*.a
+*.lib
+
+# Archivos generados por CMake
+CMakeCache.txt
+CMakeLists.txt.user
+CMakeFiles/
+cmake_install.cmake
+install_manifest.txt
+Makefile
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
