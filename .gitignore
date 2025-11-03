@@ -1,15 +1,15 @@
-# Ignora CUALQUIER carpeta de compilación en cualquier subdirectorio
-**/build/
-**/build-*/
-
-# Ignora CUALQUIER carpeta de configuración de Qt Creator
-**/.qtcreator/
+# Archivos de compilación de CMake/Qt
+# Ignora CUALQUIER carpeta llamada 'build' o 'build-*'
+build/
+build-*/
 
 # Archivos específicos del usuario de Qt Creator
 *.pro.user
 *.pro.user.*
 *.creator.user
 *.creator.user.*
+# Ignora CUALQUIER carpeta .qtcreator
+.qtcreator/
 
 # Archivos compilados
 *.exe
