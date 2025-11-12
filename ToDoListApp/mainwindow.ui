@@ -25,7 +25,7 @@ background-color: rgb(244, 241, 233);
 }
 QPushButton{
 color: white;
-background-color: #1e4b40; 
+background-color: #1e4b40;
 border-radius: 0px;
 }
 
@@ -33,7 +33,7 @@ QFrame{background-color:  #1e4b40;}
 
 QLabel
 {
-	background-color: none; 
+        background-color: none;
 }
 
 #label_3{color: black; }
@@ -44,15 +44,14 @@ QLabel
 border:1px solid #FFFFFF;
 border-radius: 8px;
     color: white;
-
-
-
 }</string>
   </property>
   <widget class="QWidget" name="centralwidget">
    <property name="styleSheet">
     <string notr="true"/>
    </property>
+
+   <!-- Imagen de fondo -->
    <widget class="QLabel" name="label_4">
     <property name="geometry">
      <rect>
@@ -72,6 +71,8 @@ border-radius: 8px;
      <bool>true</bool>
     </property>
    </widget>
+
+   <!-- Frame verde -->
    <widget class="QFrame" name="frame_2">
     <property name="geometry">
      <rect>
@@ -88,26 +89,8 @@ border-radius: 8px;
      <enum>QFrame::Shadow::Raised</enum>
     </property>
    </widget>
-   <widget class="QPushButton" name="pushButton_2">
-    <property name="geometry">
-     <rect>
-      <x>520</x>
-      <y>430</y>
-      <width>351</width>
-      <height>41</height>
-     </rect>
-    </property>
-    <property name="font">
-     <font>
-      <family>Bell MT</family>
-      <pointsize>11</pointsize>
-      <bold>true</bold>
-     </font>
-    </property>
-    <property name="text">
-     <string>Register</string>
-    </property>
-   </widget>
+
+   <!-- Botón Login -->
    <widget class="QPushButton" name="pushButton">
     <property name="geometry">
      <rect>
@@ -128,6 +111,30 @@ border-radius: 8px;
      <string>Login</string>
     </property>
    </widget>
+
+   <!-- Botón Register -->
+   <widget class="QPushButton" name="pushButton_2">
+    <property name="geometry">
+     <rect>
+      <x>520</x>
+      <y>430</y>
+      <width>351</width>
+      <height>41</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <family>Bell MT</family>
+      <pointsize>11</pointsize>
+      <bold>true</bold>
+     </font>
+    </property>
+    <property name="text">
+     <string>Register</string>
+    </property>
+   </widget>
+
+   <!-- Texto principal -->
    <widget class="QLabel" name="label">
     <property name="geometry">
      <rect>
@@ -147,6 +154,8 @@ border-radius: 8px;
      <string>Welcome to Fokus!</string>
     </property>
    </widget>
+
+   <!-- Subtítulo -->
    <widget class="QLabel" name="label_2">
     <property name="geometry">
      <rect>
@@ -166,6 +175,8 @@ border-radius: 8px;
      <string>Choose your sign-in method</string>
     </property>
    </widget>
+
+   <!-- Imagen superior -->
    <widget class="QLabel" name="label_3">
     <property name="geometry">
      <rect>
@@ -186,6 +197,7 @@ border-radius: 8px;
     </property>
    </widget>
   </widget>
+
   <widget class="QMenuBar" name="menubar">
    <property name="geometry">
     <rect>
@@ -202,6 +214,7 @@ border-radius: 8px;
    </widget>
    <addaction name="menuFokus"/>
   </widget>
+
   <widget class="QStatusBar" name="statusbar"/>
   <widget class="QToolBar" name="toolBar">
    <property name="windowTitle">
