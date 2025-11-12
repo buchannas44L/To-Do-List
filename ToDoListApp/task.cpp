@@ -74,3 +74,9 @@ QDebug operator<<(QDebug dbg, const Task &task) {
                   << "id=" << task.id().toString() << ")";
     return dbg.space();
 }
+
+
+
+
+
+
