@@ -10,8 +10,11 @@
 class Task
 {
 public:
-    Task() = default;
+    // --- Constructor ---
 
+    Task(); // <-- ¡ESTA ES LA LÍNEA QUE FALTABA!
+
+    // Valores por defecto: prioridad 1, sin fecha de vencimiento
     explicit Task(const QString &title,
                   int priority = 1,
                   const QDateTime &dueDate = QDateTime());
@@ -44,4 +47,4 @@ private:
     QUuid m_id;
 };
 
-#endif
+#endif // TASK_H
