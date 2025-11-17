@@ -10,6 +10,8 @@
 class Task
 {
 public:
+    Task() = default;
+
     explicit Task(const QString &title,
                   int priority = 1,
                   const QDateTime &dueDate = QDateTime());
@@ -42,4 +44,4 @@ private:
     QUuid m_id;
 };
 
-#endif // TASK_H
+#endif
