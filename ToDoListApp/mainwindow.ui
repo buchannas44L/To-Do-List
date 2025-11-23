@@ -34,6 +34,7 @@ QFrame{background-color:  #1e4b40;}
 QLabel
 {
         background-color: none;
+color: black; 
 }
 
 #label_3{color: black; }
@@ -50,8 +51,6 @@ border-radius: 8px;
    <property name="styleSheet">
     <string notr="true"/>
    </property>
-
-   <!-- Imagen de fondo -->
    <widget class="QLabel" name="label_4">
     <property name="geometry">
      <rect>
@@ -65,14 +64,12 @@ border-radius: 8px;
      <string/>
     </property>
     <property name="pixmap">
-     <pixmap>../../../Downloads/group-young-people-enjoyed-reading-same-book-togethergroup-young-people-enjoyed-reading-same-book-toge.jpg</pixmap>
+     <pixmap resource="Images.qrc">:/students/images/group-young-people-enjoyed-reading-same-book-togethergroup-young-people-enjoyed-reading-same-book-together_9563-9672.jpg</pixmap>
     </property>
     <property name="scaledContents">
      <bool>true</bool>
     </property>
    </widget>
-
-   <!-- Frame verde -->
    <widget class="QFrame" name="frame_2">
     <property name="geometry">
      <rect>
@@ -89,13 +86,11 @@ border-radius: 8px;
      <enum>QFrame::Shadow::Raised</enum>
     </property>
    </widget>
-
-   <!-- Botón Login -->
-   <widget class="QPushButton" name="pushButton">
+   <widget class="QPushButton" name="login">
     <property name="geometry">
      <rect>
       <x>520</x>
-      <y>360</y>
+      <y>350</y>
       <width>351</width>
       <height>41</height>
      </rect>
@@ -111,13 +106,11 @@ border-radius: 8px;
      <string>Login</string>
     </property>
    </widget>
-
-   <!-- Botón Register -->
-   <widget class="QPushButton" name="pushButton_2">
+   <widget class="QPushButton" name="register1">
     <property name="geometry">
      <rect>
       <x>520</x>
-      <y>430</y>
+      <y>410</y>
       <width>351</width>
       <height>41</height>
      </rect>
@@ -133,14 +126,12 @@ border-radius: 8px;
      <string>Register</string>
     </property>
    </widget>
-
-   <!-- Texto principal -->
    <widget class="QLabel" name="label">
     <property name="geometry">
      <rect>
       <x>570</x>
       <y>230</y>
-      <width>251</width>
+      <width>321</width>
       <height>41</height>
      </rect>
     </property>
@@ -154,14 +145,12 @@ border-radius: 8px;
      <string>Welcome to Fokus!</string>
     </property>
    </widget>
-
-   <!-- Subtítulo -->
    <widget class="QLabel" name="label_2">
     <property name="geometry">
      <rect>
       <x>600</x>
       <y>280</y>
-      <width>191</width>
+      <width>241</width>
       <height>41</height>
      </rect>
     </property>
@@ -175,8 +164,6 @@ border-radius: 8px;
      <string>Choose your sign-in method</string>
     </property>
    </widget>
-
-   <!-- Imagen superior -->
    <widget class="QLabel" name="label_3">
     <property name="geometry">
      <rect>
@@ -190,21 +177,27 @@ border-radius: 8px;
      <string/>
     </property>
     <property name="pixmap">
-     <pixmap>../../../Downloads/Gemini_Generated_Image_36i1jx36i1jx36i1-removebg-preview.png</pixmap>
+     <pixmap resource="Images.qrc">:/logo/images/Gemini_Generated_Image_36i1jx36i1jx36i1-removebg-preview.png</pixmap>
     </property>
     <property name="scaledContents">
      <bool>true</bool>
     </property>
    </widget>
+   <zorder>label_4</zorder>
+   <zorder>frame_2</zorder>
+   <zorder>login</zorder>
+   <zorder>register1</zorder>
+   <zorder>label</zorder>
+   <zorder>label_3</zorder>
+   <zorder>label_2</zorder>
   </widget>
-
   <widget class="QMenuBar" name="menubar">
    <property name="geometry">
     <rect>
      <x>0</x>
      <y>0</y>
      <width>903</width>
-     <height>22</height>
+     <height>25</height>
     </rect>
    </property>
    <widget class="QMenu" name="menuFokus">
@@ -214,7 +207,6 @@ border-radius: 8px;
    </widget>
    <addaction name="menuFokus"/>
   </widget>
-
   <widget class="QStatusBar" name="statusbar"/>
   <widget class="QToolBar" name="toolBar">
    <property name="windowTitle">
@@ -228,6 +220,8 @@ border-radius: 8px;
    </attribute>
   </widget>
  </widget>
- <resources/>
+ <resources>
+  <include location="Images.qrc"/>
+ </resources>
  <connections/>
 </ui>

@@ -2,6 +2,7 @@
 #define MAINWINDOW_H
 
 #include <QMainWindow>
+#include "signindialogue.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -18,11 +19,12 @@ public:
     ~MainWindow();
 
 private slots:
-    void on_pushButton_clicked();
-
+    void on_login_clicked();
+    void on_register1_clicked();
     void on_MainWindow_iconSizeChanged(const QSize &iconSize);
 
 private:
     Ui::MainWindow *ui;
+    signInDialogue *appDialogue;
 };
 #endif // MAINWINDOW_H

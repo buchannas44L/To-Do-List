@@ -1,0 +1,8 @@
+<RCC>
+    <qresource prefix="/logo">
+        <file>images/Gemini_Generated_Image_36i1jx36i1jx36i1-removebg-preview.png</file>
+    </qresource>
+    <qresource prefix="/students">
+        <file>images/group-young-people-enjoyed-reading-same-book-togethergroup-young-people-enjoyed-reading-same-book-together_9563-9672.jpg</file>
+    </qresource>
+</RCC>

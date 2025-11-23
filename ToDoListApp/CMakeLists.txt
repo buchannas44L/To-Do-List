@@ -26,6 +26,7 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         task.h task.cpp
         signindialogue.h signindialogue.cpp signindialogue.ui
         user.h user.cpp
+        Images.qrc
     )
 # Define target properties for Android with Qt 6 as:
 #    set_property(TARGET ToDoListApp APPEND PROPERTY QT_ANDROID_PACKAGE_SOURCE_DIR
