@@ -38,6 +38,8 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
 
         # --- WRAPPER PARA TASK ---
         compat/Task.h
+        authmanager.h authmanager.cpp
+        addtaskdialogue.h addtaskdialogue.cpp addtaskdialogue.ui
     )
 else()
     if(ANDROID)

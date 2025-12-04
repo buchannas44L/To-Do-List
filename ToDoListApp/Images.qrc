@@ -1,8 +1,17 @@
 <RCC>
     <qresource prefix="/logo">
-        <file>images/Gemini_Generated_Image_36i1jx36i1jx36i1-removebg-preview.png</file>
+        <file>images/LogoFokus.png</file>
     </qresource>
     <qresource prefix="/students">
-        <file>images/group-young-people-enjoyed-reading-same-book-togethergroup-young-people-enjoyed-reading-same-book-together_9563-9672.jpg</file>
+        <file>images/StudentBackground.jpg</file>
+    </qresource>
+    <qresource prefix="/addTask">
+        <file>images/AddTask.png</file>
+    </qresource>
+    <qresource prefix="/checkMark">
+        <file>images/CheckMark.png</file>
+    </qresource>
+    <qresource prefix="/searchGlass">
+        <file>images/SearchGlass.png</file>
     </qresource>
 </RCC>
