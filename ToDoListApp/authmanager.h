@@ -2,39 +2,44 @@
 #define AUTHMANAGER_H
 
 #include <QString>
-#include <QList>
-#include "user.h"
+#include <QObject>
+#include <QJsonObject>
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QFile>
+#include <QDir>
+#include <QStandardPaths>
 
 class AuthManager
 {
-
-private:
-
-    AuthManager();
-    ~AuthManager();
-
-    AuthManager(const AuthManager&) = delete;
-    AuthManager& operator = (const AuthManager&) = delete;
-
-    User* m_currentUser;
-    QList<User> m_users;
-
-    QString getDBPath() const; //json
-    bool loadDB();
-    bool saveDB();
-    User* findUser(const QString &username);
-
-
 public:
-
     static AuthManager& GetInstance();
 
-    bool registerUsr (const QString &username, const QString &password);
-    bool login(const QString &username, const QString &password);
-    void logOut();
+    // Actualizamos para recibir la respuesta de seguridad
+    bool registerUsr(const QString& username, const QString& password, const QString& securityAnswer);
 
-    bool isLoggedIN() const;
-    User* currntUser();
+    bool login(const QString& username, const QString& password);
+    void logOut();
+    bool isLogged() const;
+    QString getCurrentUser() const;
+
+    // --- NUEVAS FUNCIONES DE RECUPERACIÓN ---
+    bool userExists(const QString& username);
+    bool checkSecurityAnswer(const QString& username, const QString& answer);
+    bool resetPassword(const QString& username, const QString& newPassword);
+
+private:
+    AuthManager();
+    AuthManager(const AuthManager&) = delete;
+    AuthManager& operator=(const AuthManager&) = delete;
+
+    QString m_currentUser;
+    bool m_isLogged;
+
+    // Persistencia JSON
+    QString getFilePath() const;
+    QJsonObject loadUsersData();
+    bool saveUsersData(const QJsonObject& data);
 };
 
-#endif
+#endif // AUTHMANAGER_H

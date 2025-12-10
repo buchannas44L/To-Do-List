@@ -34,7 +34,7 @@ bool TaskList::isEmpty() const
 Task TaskList::taskAt(int index) const
 {
     if (index < 0 || index >= m_tasks.size())
-        return Task();     // Task vacío (constructor por defecto)
+        return Task();     // Task vacío
     return m_tasks.at(index);
 }
 
@@ -49,10 +49,9 @@ int TaskList::indexOfId(const QUuid &id) const
 
 // --- Gestión de tareas ---
 
-Task TaskList::addTask(const QString &title, int priority, const QDateTime &dueDate)
+Task TaskList::addTask(const QString &title, int priority, const QDateTime &dueDate, const QString &filePath)
 {
-    // Usamos el constructor de Task que tú ya tienes, que genera id y createdAt
-    Task t(title, priority, dueDate);
+    Task t(title, priority, dueDate, filePath);
     m_tasks.append(t);
 
     emit taskAdded(t);
@@ -65,13 +64,11 @@ bool TaskList::addTask(const Task &task)
 {
     Task t = task;
 
-    // Si vino sin id (por seguridad), generamos uno nuevo usando tu ctor
     if (t.id().isNull()) {
-        t = Task(task.title(), task.priority(), task.dueDate());
+        t = Task(task.title(), task.priority(), task.dueDate(), task.filePath());
         t.setCompleted(task.isCompleted());
     }
 
-    // Evitar duplicar tareas con el mismo id
     if (indexOfId(t.id()) >= 0)
         return false;
 
@@ -167,6 +164,24 @@ bool TaskList::updateDueDateById(const QUuid &id, const QDateTime &dueDate)
     return true;
 }
 
+// Función Maestra para Editar Tarea Completa
+bool TaskList::updateTaskById(const QUuid &id, const QString &newTitle, int newPriority,
+                              const QDateTime &newDueDate, const QString &newFilePath)
+{
+    int idx = indexOfId(id);
+    if (idx < 0)
+        return false;
+
+    m_tasks[idx].setTitle(newTitle);
+    m_tasks[idx].setPriority(newPriority);
+    m_tasks[idx].setDueDate(newDueDate);
+    m_tasks[idx].setFilePath(newFilePath);
+
+    emit taskUpdated(m_tasks[idx]);
+    emit changed();
+    return true;
+}
+
 // --- Persistencia ---
 
 void TaskList::setStoragePath(const QString &absolutePath)
@@ -184,24 +199,27 @@ QString TaskList::storagePath() const
 
 QString TaskList::defaultStoragePath() const
 {
-    const QString base =
-        QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
-
+    const QString base = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
     QDir dir(base);
-    if (!dir.exists())
-        dir.mkpath(".");
+    if (!dir.exists()) dir.mkpath(".");
 
-    // Un solo archivo general; más adelante puedes hacer uno por usuario
-    return dir.filePath("tasks.json");
+    // CAMBIO CLAVE: El nombre del archivo depende del usuario
+    QString filename = "tasks.json"; // Default por si acaso
+    if (!m_currentUsername.isEmpty()) {
+        // Ejemplo: tasks_miguel.json
+        filename = "tasks_" + m_currentUsername + ".json";
+    }
+
+    return dir.filePath(filename);
 }
 
 bool TaskList::save() const
 {
+    // Usa storagePath(), que ahora calcula el nombre correcto según el usuario
     QJsonArray array;
-
     for (const Task &t : m_tasks) {
         QJsonObject obj;
-        t.write(obj);              // usamos TU Task::write
+        t.write(obj);
         array.append(obj);
     }
 
@@ -219,12 +237,20 @@ bool TaskList::save() const
     return true;
 }
 
-bool TaskList::load()
+// CAMBIO IMPORTANTE: Recibimos el usuario
+bool TaskList::load(const QString &username)
 {
+    // 1. Guardamos el usuario actual
+    m_currentUsername = username;
+
+    // 2. Limpiamos la lista para no mezclar tareas del usuario anterior
+    m_tasks.clear();
+
+    // 3. Cargamos el archivo correspondiente (gracias a storagePath actualizado)
     QFile f(storagePath());
+
     if (!f.exists()) {
-        // Primera vez: lista vacía, no es error
-        m_tasks.clear();
+        // Archivo no existe (usuario nuevo), iniciamos lista vacía
         emit loaded(0);
         emit changed();
         return true;
@@ -243,19 +269,16 @@ bool TaskList::load()
     if (doc.isArray()) {
         QJsonArray arr = doc.array();
         for (const QJsonValue &v : arr) {
-            if (!v.isObject())
-                continue;
+            if (!v.isObject()) continue;
             QJsonObject obj = v.toObject();
             Task t;
-            t.read(obj);          // usamos TU Task::read
+            t.read(obj);
             newList.append(t);
         }
     } else if (doc.isObject()) {
-        // Por si en el futuro quieres guardar como { "tasks": [...] }
         QJsonArray arr = doc.object().value("tasks").toArray();
         for (const QJsonValue &v : arr) {
-            if (!v.isObject())
-                continue;
+            if (!v.isObject()) continue;
             QJsonObject obj = v.toObject();
             Task t;
             t.read(obj);

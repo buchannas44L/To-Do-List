@@ -84,7 +84,7 @@ QComboBox QAbstractItemView {
    <widget class="QLabel" name="label_5">
     <property name="geometry">
      <rect>
-      <x>110</x>
+      <x>130</x>
       <y>60</y>
       <width>161</width>
       <height>41</height>
@@ -238,6 +238,32 @@ QComboBox QAbstractItemView {
       <string>High</string>
      </property>
     </item>
+   </widget>
+   <widget class="QPushButton" name="attachButton">
+    <property name="geometry">
+     <rect>
+      <x>120</x>
+      <y>310</y>
+      <width>75</width>
+      <height>24</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>Attach File</string>
+    </property>
+   </widget>
+   <widget class="QLabel" name="fileLabel">
+    <property name="geometry">
+     <rect>
+      <x>120</x>
+      <y>340</y>
+      <width>91</width>
+      <height>16</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>No file selected</string>
+    </property>
    </widget>
   </widget>
  </widget>

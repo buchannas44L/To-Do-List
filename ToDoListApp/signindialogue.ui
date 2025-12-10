@@ -22,8 +22,13 @@
      <height>811</height>
     </rect>
    </property>
+   <property name="styleSheet">
+    <string notr="true">QWidget#calendarPage {
+    background-color: #d9ede6; 
+}</string>
+   </property>
    <property name="currentIndex">
-    <number>1</number>
+    <number>0</number>
    </property>
    <widget class="QWidget" name="loginPage">
     <property name="styleSheet">
@@ -59,14 +64,16 @@ background-color: #FFFFFF;
 }
 
 
-QPushButton{
+#pushButton{
 color:white; 
 border-radius: 8px;
 background-color: #1e4b40;
 }
 
-#pushButton_2{background-color: none;
-color: blue;
+#forgotButton{background-color: #f4f1e9;
+color: green ;
+
+
  }
 #register2{color: black;
 background-color: none; }
@@ -222,6 +229,9 @@ width: 18px;
         <height>31</height>
        </rect>
       </property>
+      <property name="echoMode">
+       <enum>QLineEdit::EchoMode::Password</enum>
+      </property>
      </widget>
     </widget>
     <widget class="QLabel" name="register2">
@@ -268,8 +278,29 @@ width: 18px;
       <bool>true</bool>
      </property>
     </widget>
+    <widget class="QPushButton" name="forgotButton">
+     <property name="geometry">
+      <rect>
+       <x>570</x>
+       <y>650</y>
+       <width>171</width>
+       <height>24</height>
+      </rect>
+     </property>
+     <property name="font">
+      <font>
+       <underline>true</underline>
+      </font>
+     </property>
+     <property name="text">
+      <string>Forgot Password?</string>
+     </property>
+    </widget>
    </widget>
    <widget class="QWidget" name="homePage">
+    <property name="contextMenuPolicy">
+     <enum>Qt::ContextMenuPolicy::CustomContextMenu</enum>
+    </property>
     <property name="styleSheet">
      <string notr="true">QWidget{
 background-color: #f4f1e9;
@@ -511,25 +542,6 @@ color: white;
        <string>Calendar</string>
       </property>
      </widget>
-     <widget class="QLabel" name="label_11">
-      <property name="geometry">
-       <rect>
-        <x>20</x>
-        <y>400</y>
-        <width>63</width>
-        <height>31</height>
-       </rect>
-      </property>
-      <property name="font">
-       <font>
-        <family>Bell MT</family>
-        <pointsize>12</pointsize>
-       </font>
-      </property>
-      <property name="text">
-       <string>Tags</string>
-      </property>
-     </widget>
      <widget class="QLabel" name="label_12">
       <property name="geometry">
        <rect>
@@ -594,7 +606,6 @@ color: white;
      <zorder>dashboard</zorder>
      <zorder>task</zorder>
      <zorder>calendar</zorder>
-     <zorder>label_11</zorder>
      <zorder>label_13</zorder>
      <zorder>label_12</zorder>
      <zorder>line</zorder>
@@ -673,6 +684,24 @@ color: white;
        <string>Dashboard</string>
       </property>
      </widget>
+     <widget class="QPushButton" name="signOutButton">
+      <property name="geometry">
+       <rect>
+        <x>590</x>
+        <y>20</y>
+        <width>75</width>
+        <height>24</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">background-color: rgb(255, 43, 0);
+color: white;  /* Para que la letra sea blanca y se lea bien */
+border-radius: 8px; /* Para que siga redondito */</string>
+      </property>
+      <property name="text">
+       <string>Sign Out</string>
+      </property>
+     </widget>
     </widget>
     <widget class="QFrame" name="frame_8">
      <property name="geometry">
@@ -722,6 +751,9 @@ color: white;
        </property>
        <property name="cursor" stdset="0">
         <cursorShape>PointingHandCursor</cursorShape>
+       </property>
+       <property name="contextMenuPolicy">
+        <enum>Qt::ContextMenuPolicy::CustomContextMenu</enum>
        </property>
       </widget>
       <widget class="QPushButton" name="taskButton2">
@@ -818,7 +850,7 @@ color: white;
         <rect>
          <x>30</x>
          <y>20</y>
-         <width>131</width>
+         <width>151</width>
          <height>41</height>
         </rect>
        </property>
@@ -829,7 +861,7 @@ color: white;
         </font>
        </property>
        <property name="text">
-        <string>Up Coming</string>
+        <string>Completed</string>
        </property>
       </widget>
       <widget class="QListWidget" name="listWidget_3">
@@ -854,6 +886,9 @@ color: white;
     </property>
     <property name="cursor">
      <cursorShape>PointingHandCursor</cursorShape>
+    </property>
+    <property name="contextMenuPolicy">
+     <enum>Qt::ContextMenuPolicy::CustomContextMenu</enum>
     </property>
     <property name="styleSheet">
      <string notr="true">/*Color palette : 
@@ -1103,25 +1138,6 @@ color: white;
        <string>Calendar</string>
       </property>
      </widget>
-     <widget class="QLabel" name="label_20">
-      <property name="geometry">
-       <rect>
-        <x>20</x>
-        <y>400</y>
-        <width>63</width>
-        <height>31</height>
-       </rect>
-      </property>
-      <property name="font">
-       <font>
-        <family>Bell MT</family>
-        <pointsize>12</pointsize>
-       </font>
-      </property>
-      <property name="text">
-       <string>Tags</string>
-      </property>
-     </widget>
      <widget class="QLabel" name="label_21">
       <property name="geometry">
        <rect>
@@ -1262,7 +1278,7 @@ color: white;
      <property name="geometry">
       <rect>
        <x>330</x>
-       <y>110</y>
+       <y>120</y>
        <width>911</width>
        <height>661</height>
       </rect>
@@ -1297,6 +1313,9 @@ color: white;
       </property>
       <property name="cursor" stdset="0">
        <cursorShape>PointingHandCursor</cursorShape>
+      </property>
+      <property name="contextMenuPolicy">
+       <enum>Qt::ContextMenuPolicy::CustomContextMenu</enum>
       </property>
      </widget>
      <widget class="QLabel" name="label_26">
@@ -1385,6 +1404,80 @@ color: white;
       <property name="flat">
        <bool>true</bool>
       </property>
+     </widget>
+     <widget class="QComboBox" name="sortComboBox">
+      <property name="geometry">
+       <rect>
+        <x>550</x>
+        <y>50</y>
+        <width>114</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">/* Estilo del Botón Principal */
+QComboBox {
+    background-color: #1e4b40; /* Fondo VERDE oscuro */
+    color: white;              /* Letra BLANCA */
+    border: 2px solid #1e4b40; /* Borde del mismo verde */
+    border-radius: 8px;
+    padding: 5px;
+    min-width: 100px;
+    font-weight: bold;
+}
+
+/* Estilo de la flechita desplegable */
+QComboBox::drop-down {
+    subcontrol-origin: padding;
+    subcontrol-position: top right;
+    width: 25px;
+    border-top-right-radius: 8px;
+    border-bottom-right-radius: 8px;
+    background-color: #153830; /* Un verde un poquito más oscuro para diferenciar la flecha */
+}
+
+/* La flechita (icono) */
+QComboBox::down-arrow {
+    image: none; /* Opcional: Si quieres quitar la flecha por defecto */
+    border-left: 2px solid white; /* Dibujamos una flecha minimalista */
+    border-bottom: 2px solid white;
+    width: 8px;
+    height: 8px;
+    margin-right: 5px;
+    transform: rotate(-45deg); /* Truco para hacer una flecha con bordes */
+}
+
+/* Cuando pasas el mouse por encima */
+QComboBox:hover {
+    background-color: #265c4f; /* Un verde un poco más claro al pasar el mouse */
+    border: 2px solid #265c4f;
+}
+
+/* La lista desplegable (cuando le das clic) */
+QComboBox QAbstractItemView {
+    background-color: #1e4b40; /* Fondo de la lista verde */
+    color: white;              /* Texto blanco */
+    selection-background-color: white; /* Al seleccionar, fondo blanco */
+    selection-color: #1e4b40;          /* Al seleccionar, texto verde */
+    border: 1px solid #1e4b40;
+    outline: 0;
+}</string>
+      </property>
+      <item>
+       <property name="text">
+        <string>Filter</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Date</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Priority</string>
+       </property>
+      </item>
      </widget>
     </widget>
    </widget>
@@ -1489,10 +1582,13 @@ color: white;
      <property name="geometry">
       <rect>
        <x>330</x>
-       <y>110</y>
+       <y>120</y>
        <width>911</width>
        <height>661</height>
       </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true"/>
      </property>
      <property name="frameShape">
       <enum>QFrame::Shape::StyledPanel</enum>
@@ -1509,6 +1605,49 @@ color: white;
         <height>581</height>
        </rect>
       </property>
+      <property name="styleSheet">
+       <string notr="true">QCalendarWidget {
+    background-color: #d9ede6; /* Fondo del widget Menta Claro */
+    color: black;            
+    border: 1px solid #1e4b40; /* Borde Verde Oscuro */
+}
+
+/* 1. Botones de Navegación y Encabezado */
+QCalendarWidget QToolButton {
+    color: #1e4b40;
+    font-size: 14px;
+    qproperty-iconSize: 20px;
+    background-color: transparent;
+}
+QCalendarWidget QToolButton:hover {
+    background-color: #f4f1e9;
+}
+QCalendarWidget QToolButton::menu-indicator {
+    image: none;
+}
+
+/* 2. Estilo para los Días del Mes y Selección */
+QCalendarWidget QAbstractItemView:enabled {
+    color: black;
+    selection-background-color: #1e4b40; /* Día Seleccionado: Verde Oscuro */
+    selection-color: white;              
+    background-color: #d9ede6;
+    outline: 0;
+}
+QCalendarWidget QAbstractItemView:enabled:hover {
+    background-color: #1e4b40; /* Al pasar el mouse: Verde Oscuro */
+    color: white;
+}
+
+/* 3. Días Grises/Fines de semana */
+QCalendarWidget QWidget#qt_calendar_prevmonth,
+QCalendarWidget QCalendarWidget QWidget#qt_calendar_nextmonth {
+    color: #5d8f78;
+}
+QCalendarWidget QAbstractItemView:disabled {
+    color: #cc0000;
+}</string>
+      </property>
      </widget>
     </widget>
     <widget class="QFrame" name="frame_13">
@@ -1519,6 +1658,11 @@ color: white;
        <width>911</width>
        <height>61</height>
       </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QFrame#frame_12 {
+    background-color: #d9ede6; 
+}</string>
      </property>
      <property name="frameShape">
       <enum>QFrame::Shape::StyledPanel</enum>
@@ -1555,6 +1699,11 @@ color: white;
         <height>101</height>
        </rect>
       </property>
+      <property name="styleSheet">
+       <string notr="true">QFrame#frame_12 {
+    background-color: #d9ede6; 
+}</string>
+      </property>
       <property name="text">
        <string/>
       </property>
@@ -1580,6 +1729,11 @@ color: white;
         <pointsize>24</pointsize>
        </font>
       </property>
+      <property name="styleSheet">
+       <string notr="true">QFrame#frame_12 {
+    background-color: #d9ede6; 
+}</string>
+      </property>
       <property name="text">
        <string>Calendar</string>
       </property>
@@ -1593,6 +1747,11 @@ color: white;
        <width>271</width>
        <height>791</height>
       </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QFrame#frame_12 {
+    background-color: #d9ede6; 
+}</string>
      </property>
      <property name="frameShape">
       <enum>QFrame::Shape::StyledPanel</enum>
@@ -1618,6 +1777,11 @@ color: white;
       <property name="cursor">
        <cursorShape>PointingHandCursor</cursorShape>
       </property>
+      <property name="styleSheet">
+       <string notr="true">QFrame#frame_12 {
+    background-color: #d9ede6; 
+}</string>
+      </property>
       <property name="text">
        <string>Dashboard</string>
       </property>
@@ -1639,6 +1803,11 @@ color: white;
       </property>
       <property name="cursor">
        <cursorShape>PointingHandCursor</cursorShape>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QFrame#frame_12 {
+    background-color: #d9ede6; 
+}</string>
       </property>
       <property name="text">
        <string>Tasks</string>
@@ -1662,27 +1831,13 @@ color: white;
       <property name="cursor">
        <cursorShape>PointingHandCursor</cursorShape>
       </property>
+      <property name="styleSheet">
+       <string notr="true">QFrame#frame_12 {
+    background-color: #d9ede6; 
+}</string>
+      </property>
       <property name="text">
        <string>Calendar</string>
-      </property>
-     </widget>
-     <widget class="QLabel" name="label_31">
-      <property name="geometry">
-       <rect>
-        <x>20</x>
-        <y>400</y>
-        <width>63</width>
-        <height>31</height>
-       </rect>
-      </property>
-      <property name="font">
-       <font>
-        <family>Bell MT</family>
-        <pointsize>12</pointsize>
-       </font>
-      </property>
-      <property name="text">
-       <string>Tags</string>
       </property>
      </widget>
      <widget class="QLabel" name="label_32">
@@ -1700,6 +1855,11 @@ color: white;
         <pointsize>24</pointsize>
        </font>
       </property>
+      <property name="styleSheet">
+       <string notr="true">QFrame#frame_12 {
+    background-color: #d9ede6; 
+}</string>
+      </property>
       <property name="text">
        <string>Fokus</string>
       </property>
@@ -1712,6 +1872,12 @@ color: white;
         <width>241</width>
         <height>161</height>
        </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QFrame#frame_13 {
+    background-color: #1e4b40; /* Fondo Verde Oscuro */
+    border: none;
+}</string>
       </property>
       <property name="text">
        <string/>
@@ -1744,6 +1910,9 @@ color: white;
         <width>231</width>
         <height>291</height>
        </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true"/>
       </property>
      </widget>
     </widget>
@@ -1816,10 +1985,10 @@ width: 18px;
     <widget class="QFrame" name="frame_2">
      <property name="geometry">
       <rect>
-       <x>420</x>
+       <x>410</x>
        <y>170</y>
        <width>461</width>
-       <height>441</height>
+       <height>501</height>
       </rect>
      </property>
      <property name="frameShape">
@@ -1889,7 +2058,7 @@ width: 18px;
       <property name="geometry">
        <rect>
         <x>60</x>
-        <y>290</y>
+        <y>370</y>
         <width>191</width>
         <height>25</height>
        </rect>
@@ -1910,7 +2079,7 @@ width: 18px;
       <property name="geometry">
        <rect>
         <x>60</x>
-        <y>340</y>
+        <y>420</y>
         <width>351</width>
         <height>41</height>
        </rect>
@@ -1948,13 +2117,42 @@ width: 18px;
         <height>31</height>
        </rect>
       </property>
+      <property name="echoMode">
+       <enum>QLineEdit::EchoMode::Password</enum>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_pregunta">
+      <property name="geometry">
+       <rect>
+        <x>60</x>
+        <y>290</y>
+        <width>231</width>
+        <height>16</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Security Question: Name of your first pet?</string>
+      </property>
+     </widget>
+     <widget class="QLineEdit" name="securityAnswer">
+      <property name="geometry">
+       <rect>
+        <x>60</x>
+        <y>320</y>
+        <width>351</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="echoMode">
+       <enum>QLineEdit::EchoMode::Password</enum>
+      </property>
      </widget>
     </widget>
     <widget class="QLabel" name="login1">
      <property name="geometry">
       <rect>
-       <x>580</x>
-       <y>630</y>
+       <x>570</x>
+       <y>680</y>
        <width>201</width>
        <height>20</height>
       </rect>
