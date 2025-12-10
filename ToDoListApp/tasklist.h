@@ -7,7 +7,7 @@
 #include <QUuid>
 #include <QDateTime>
 
-#include "Task.h"   // usa el wrapper, que a su vez incluye task.h
+#include "Task.h"   // Asegúrate de que Task.h exista y esté correcto
 
 class TaskList : public QObject
 {
@@ -26,9 +26,10 @@ public:
     // --- Gestión de tareas ---
     Task addTask(const QString &title,
                  int priority = 1,
-                 const QDateTime &dueDate = QDateTime());
+                 const QDateTime &dueDate = QDateTime(),
+                 const QString &filePath = QString());
 
-    bool addTask(const Task &task);          // por si ya tienes un Task creado
+    bool addTask(const Task &task);
     bool removeAt(int index);
     bool removeById(const QUuid &id);
     bool clear();
@@ -39,11 +40,21 @@ public:
     bool updatePriorityById(const QUuid &id, int priority);
     bool updateDueDateById(const QUuid &id, const QDateTime &dueDate);
 
-    // --- Persistencia en JSON ---
-    void   setStoragePath(const QString &absolutePath); // opcional: ruta personalizada
+    // Función Maestra para Editar Tarea Completa
+    bool updateTaskById(const QUuid &id,
+                        const QString &newTitle,
+                        int newPriority,
+                        const QDateTime &newDueDate,
+                        const QString &newFilePath);
+
+    // --- Persistencia en JSON (POR USUARIO) ---
+    void   setStoragePath(const QString &absolutePath);
     QString storagePath() const;
-    bool   save() const;   // guarda en disco
-    bool   load();         // carga de disco
+
+    bool   save() const;   // Guarda en el archivo del usuario actual
+
+    // CAMBIO IMPORTANTE: load recibe el usuario para saber qué archivo abrir
+    bool   load(const QString &username);
 
 signals:
     void changed();
@@ -59,6 +70,9 @@ private:
 
     QList<Task> m_tasks;
     QString     m_storagePath;
+
+    // NUEVO: Variable para saber quién está logueado
+    QString     m_currentUsername;
 };
 
 #endif // TASKLIST_H

@@ -1,176 +1,106 @@
 #include "authmanager.h"
-#include <QFile>
-#include <QJsonDocument>
-#include <QJsonObject>
-#include <QJsonArray>
-#include <QStandardPaths>
-#include <QDir>
-
-
-AuthManager::AuthManager(): m_currentUser(nullptr)
-{
-    loadDB();
-}
-
-AuthManager::~AuthManager()
-{
-    saveDB();
-}
+#include <QDebug>
 
 AuthManager& AuthManager::GetInstance()
 {
-
     static AuthManager instance;
     return instance;
 }
 
-QString AuthManager::getDBPath() const
+AuthManager::AuthManager() : m_currentUser(""), m_isLogged(false) {}
+
+QString AuthManager::getFilePath() const
 {
-    QString appDataPath = QStandardPaths::writableLocation(
-        QStandardPaths::AppDataLocation
-        );
-
-    QDir dir;
-    if (!dir.exists(appDataPath)) {
-        dir.mkpath(appDataPath);
-    }
-
-    return appDataPath + "/database.json";
-}
-bool AuthManager::loadDB()
-{
-    QString filePath = getDBPath();
-    QFile file(filePath);
-
-    if (!file.exists()) {
-
-        return true;
-    }
-
-    if (!file.open(QIODevice::ReadOnly)) {
-
-        return false;
-    }
-
-    QByteArray data = file.readAll();
-    file.close();
-
-    QJsonDocument doc = QJsonDocument::fromJson(data);
-
-    if (doc.isNull() || !doc.isObject()) {
-
-        return false;
-    }
-
-    QJsonObject root = doc.object();
-
-    QJsonArray usersArray = root["users"].toArray();
-
-    m_users.clear();
-
-    for (int i = 0; i < usersArray.size(); i++)
-    {
-        QJsonObject userObj = usersArray[i].toObject();
-
-        User user;
-        user.read(userObj);
-        m_users.append(user);
-    }
-
-    return true;
-
+    QString path = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
+    QDir dir(path);
+    if (!dir.exists()) dir.mkpath(".");
+    return dir.filePath("users.json");
 }
 
-bool AuthManager::saveDB()
+QJsonObject AuthManager::loadUsersData()
 {
-    QString filePath = getDBPath();
+    QFile file(getFilePath());
+    if (!file.open(QIODevice::ReadOnly)) return QJsonObject();
+    QJsonDocument doc = QJsonDocument::fromJson(file.readAll());
+    return doc.object();
+}
 
-    QFile file(filePath);
-
-    QJsonArray usersArr;
-
-    for (int i = 0; i < m_users.size(); i++)
-    {
-        QJsonObject userObj;
-        m_users[i].write(userObj);
-        usersArr.append(userObj);
-    }
-
-    QJsonObject root;
-    root["users"] = usersArr;
-
-    QJsonDocument doc(root);
-
-    if (!file.open(QIODevice::WriteOnly)) {
-
-        return false;
-    }
-
-    file.write(doc.toJson(QJsonDocument::Indented));
-    file.close();
-
+bool AuthManager::saveUsersData(const QJsonObject& data)
+{
+    QFile file(getFilePath());
+    if (!file.open(QIODevice::WriteOnly)) return false;
+    QJsonDocument doc(data);
+    file.write(doc.toJson());
     return true;
 }
 
-User* AuthManager::findUser(const QString &username)
+// --- REGISTRO ACTUALIZADO CON RESPUESTA DE SEGURIDAD ---
+bool AuthManager::registerUsr(const QString& username, const QString& password, const QString& securityAnswer)
 {
-    for (int i = 0; i < m_users.size(); i++ )
-    {
-        if (m_users[i].username() == username)
-        {
-            return &m_users[i];
+    QJsonObject data = loadUsersData();
+    if (data.contains(username)) return false; // Usuario ya existe
+
+    QJsonObject userData;
+    userData["password"] = password;
+    userData["answer"] = securityAnswer.trimmed().toLower(); // Guardamos en minúsculas para facilitar comparación
+
+    data[username] = userData;
+    return saveUsersData(data);
+}
+
+bool AuthManager::login(const QString& username, const QString& password)
+{
+    QJsonObject data = loadUsersData();
+    if (data.contains(username)) {
+        QJsonObject userData = data[username].toObject();
+        if (userData["password"].toString() == password) {
+            m_currentUser = username;
+            m_isLogged = true;
+            return true;
         }
     }
-
-    return nullptr;
-}
-
-bool AuthManager::registerUsr(const QString &username, const QString &password)
-{
-    if (findUser(username) != nullptr)
-    {
-        return false;
-    }
-
-    User newUser (username);
-    newUser.setPassword(password);
-
-    m_users.append(newUser);
-
-    saveDB();
-
-    return true;
-}
-
-bool AuthManager::login(const QString &username, const QString &password)
-{
-    User* registeredUser = findUser(username);
-
-    if (registeredUser == nullptr)
-    {
-        return false;
-    }
-
-    if(registeredUser->checkPassword(password))
-    {
-        m_currentUser = registeredUser;
-
-        return true;
-    }
-
     return false;
 }
+
 void AuthManager::logOut()
 {
-    m_currentUser = nullptr;
+    m_currentUser = "";
+    m_isLogged = false;
 }
 
-bool AuthManager::isLoggedIN() const
+bool AuthManager::isLogged() const { return m_isLogged; }
+QString AuthManager::getCurrentUser() const { return m_currentUser; }
+
+// --- NUEVAS FUNCIONES IMPLEMENTADAS ---
+
+bool AuthManager::userExists(const QString& username)
 {
-    return m_currentUser != nullptr;
+    QJsonObject data = loadUsersData();
+    return data.contains(username);
 }
 
-User* AuthManager::currntUser()
+bool AuthManager::checkSecurityAnswer(const QString& username, const QString& answer)
 {
-    return m_currentUser;
+    QJsonObject data = loadUsersData();
+    if (!data.contains(username)) return false;
+
+    QJsonObject userData = data[username].toObject();
+    QString savedAnswer = userData["answer"].toString();
+
+    // Comparamos ignorando mayúsculas/minúsculas
+    return savedAnswer == answer.trimmed().toLower();
+}
+
+bool AuthManager::resetPassword(const QString& username, const QString& newPassword)
+{
+    QJsonObject data = loadUsersData();
+    if (!data.contains(username)) return false;
+
+    QJsonObject userData = data[username].toObject();
+
+    // Mantenemos la respuesta vieja, solo cambiamos password
+    userData["password"] = newPassword;
+
+    data[username] = userData;
+    return saveUsersData(data);
 }
